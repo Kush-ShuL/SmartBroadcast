@@ -1,0 +1,51 @@
+# SmartBroadcast - Minecraft LAN discovery protocol broadcaster
+# Sends UDP multicast packets to 224.0.2.60:4445.
+# Packet format: [MOTD]<motd>[/MOTD][AD]<port>[/AD]
+
+broadcast:
+  enabled: true
+  address: "224.0.2.60"
+  port: 4445
+  interval-millis: 1500
+  # The port shown to LAN clients. Use -1 to use server.properties port.
+  advertised-port: -1
+
+# Rules are checked from top to bottom. The first rule whose expression is true is used.
+# If no rule matches, no packet is sent.
+#
+# Expression rules:
+#   Boolean operators: &&, ||, !
+#   Parentheses: (online > 0 && !whitelist) || %server_tps_1% >= 18
+#   Comparisons: ==, !=, >, >=, <, <=
+#   String operators: contains, matches
+#   Literals: true, false, numbers, quoted strings such as 'Lobby' or "Survival"
+#
+# Built-in variables:
+#   online      - current online player count
+#   max_players - server max players
+#   port        - advertised LAN port
+#   whitelist   - true when whitelist is enabled
+#   motd        - plain-text server MOTD
+#
+# PlaceholderAPI:
+#   PlaceholderAPI placeholders can be used directly in expressions and motd values
+#   when PlaceholderAPI is installed.
+#   Examples:
+#     expression: "%server_online% > 0"
+#     expression: "%server_tps_1% >= 18"
+#     expression: "%server_name% contains 'Lobby'"
+#
+# MOTD rendering:
+#   motd: "{server_motd}" broadcasts the current server MOTD as legacy text.
+#   Other motd values support PlaceholderAPI + MiniMessage, then are converted to legacy
+#   because the Minecraft LAN discovery protocol does not support rich text components.
+rules:
+  - name: "players-online"
+    expression: "online > 0"
+    broadcast: true
+    motd: "{server_motd}"
+
+messages:
+  reload-success: "<green>SmartBroadcast configuration reloaded.</green>"
+  reload-failure: "<red>Reload failed:</red> <gray><error></gray>"
+  no-permission: "<red>You do not have permission.</red>"

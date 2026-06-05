@@ -1,0 +1,18 @@
+name: SmartBroadcast
+version: '${version}'
+main: top.mc_plfd_host.smartBroadcast.SmartBroadcast
+api-version: '1.20'
+folia-supported: true
+authors: [Kush_ShuL]
+description: Smart Minecraft LAN discovery protocol broadcaster
+softdepend: [PlaceholderAPI]
+commands:
+  smartbroadcast:
+    description: Reload SmartBroadcast configuration
+    usage: /smartbroadcast reload
+    aliases: [sbc, lanbroadcast]
+    permission: smartbroadcast.admin
+permissions:
+  smartbroadcast.admin:
+    description: Allows reloading SmartBroadcast
+    default: op
